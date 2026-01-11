@@ -74,11 +74,11 @@ public class TaxTypeDao {
         }
     }
 
-    public static void deleteTaxType(TaxTypeDto taxTypeDto) {
+    public static void deleteTaxType(long id) {
         Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
-            TaxType taxType = session.find(TaxType.class, taxTypeDto.getId());
+            TaxType taxType = session.find(TaxType.class, id);
             session.remove(taxType);
             transaction.commit();
         } catch (Exception e) {
