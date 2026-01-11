@@ -31,6 +31,8 @@ public class TaxDao {
             tax.setApartment(apartment);
             session.persist(tax);
             transaction.commit();
+
+            taxDto.setId(tax.getId());
         } catch (Exception e) {
             if (transaction != null)
                 transaction.rollback();
