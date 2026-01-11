@@ -3,6 +3,7 @@ package com.nbu.dao;
 
 import com.nbu.configuration.SessionFactoryUtil;
 import com.nbu.dto.request.ApartmentDto;
+import com.nbu.entity.Apartment;
 import com.nbu.entity.Building;
 import com.nbu.entity.Resident;
 import jakarta.validation.ConstraintViolation;
@@ -102,7 +103,7 @@ class ApartmentDaoTest {
         ApartmentDao.createApartment(apartmentDto);
         assertTrue(apartmentDto.getId() > 0, "DAO should set the generated ID on the DTO");
         try (Session session = sessionFactory.openSession()) {
-            var savedEntity = session.find(com.nbu.entity.Apartment.class, apartmentDto.getId());
+            var savedEntity = session.find(Apartment.class, apartmentDto.getId());
 
             assertNotNull(savedEntity);
             assertEquals(22, savedEntity.getNumber());
