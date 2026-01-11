@@ -53,8 +53,6 @@ public class PetDao {
             CriteriaQuery<PetDto> criteriaQuery = criteriaBuilder.createQuery(PetDto.class);
             Root<Pet> root = criteriaQuery.from(Pet.class);
 
-            root.fetch("apartment");
-
             criteriaQuery.select(
                     criteriaBuilder.construct(PetDto.class,
                             root.get("id"),
