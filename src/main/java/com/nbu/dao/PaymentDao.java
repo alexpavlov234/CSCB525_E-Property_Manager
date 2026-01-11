@@ -46,12 +46,6 @@ public class PaymentDao {
                     employee.getId()
             );
 
-            try {
-                PaymentFileWriter.saveToJsonFile(paymentTaxDto);
-            } catch (IOException e) {
-                throw new RuntimeException("Грешка при запис на JSON файл за плащането", e);
-            }
-
             transaction.commit();
 
             paymentDto.setId(paymentEntity.getId());

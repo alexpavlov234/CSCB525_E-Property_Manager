@@ -3,8 +3,11 @@ package com.nbu.service;
 import com.nbu.dao.PaymentDao;
 import com.nbu.dao.TaxDao;
 import com.nbu.dto.request.PaymentDto;
+import com.nbu.dto.view.PaymentTaxDto;
+import com.nbu.util.PaymentFileWriter;
 import com.nbu.util.ValidatorUtil;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -14,7 +17,21 @@ public class PaymentService {
         if (PaymentDao.isPaymentForThisMonthMade(paymentDto.getTaxId(), paymentDto.getPaymentDate())) {
             throw new IllegalArgumentException("Payment for this month is already made.");
         }
+
         PaymentDao.createPayment(paymentDto);
+
+        PaymentTaxDto paymentTaxDto = PaymentDao.getPaymentTax(paymentDto.getId());
+
+        if (paymentTaxDto != null){
+            try {
+                PaymentFileWriter.saveToJsonFile(paymentTaxDto);
+            } catch (IOException e) {
+                throw new RuntimeException("Error writing payment to file", e);
+            }
+        } else {
+            throw new RuntimeException("Error retrieving payment details after creation. Could not write to file.");
+        }
+
     }
 
     public void updatePayment(long id, PaymentDto paymentDto) {
