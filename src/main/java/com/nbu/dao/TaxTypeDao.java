@@ -22,6 +22,7 @@ public class TaxTypeDao {
             taxType.setName(taxTypeDtoDto.getName());
             session.persist(taxType);
             transaction.commit();
+            taxTypeDtoDto.setId(taxType.getId());
         } catch (Exception e) {
             if (transaction != null)
                 transaction.rollback();
