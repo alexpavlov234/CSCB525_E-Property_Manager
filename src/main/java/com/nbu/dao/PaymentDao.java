@@ -53,6 +53,8 @@ public class PaymentDao {
             }
 
             transaction.commit();
+
+            paymentDto.setId(paymentEntity.getId());
         } catch (Exception e) {
             if (transaction != null)
                 transaction.rollback();
@@ -66,12 +68,6 @@ public class PaymentDao {
             CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
             CriteriaQuery<PaymentTaxDto> criteriaQuery = criteriaBuilder.createQuery(PaymentTaxDto.class);
             Root<Payment> root = criteriaQuery.from(Payment.class);
-
-            var taxFetch = root.fetch("tax");
-            var aparmtentFetch = taxFetch.fetch("apartment");
-            aparmtentFetch.fetch("building");
-            var employeeFetch = root.fetch("employee");
-            employeeFetch.fetch("company");
 
             criteriaQuery.select(
                     criteriaBuilder.construct(PaymentTaxDto.class,
@@ -96,11 +92,6 @@ public class PaymentDao {
             CriteriaQuery<PaymentDto> criteriaQuery = criteriaBuilder.createQuery(PaymentDto.class);
             Root<Payment> root = criteriaQuery.from(Payment.class);
 
-            var taxFetch = root.fetch("tax");
-            var aparmtentFetch = taxFetch.fetch("apartment");
-            aparmtentFetch.fetch("building");
-            var employeeFetch = root.fetch("employee");
-            employeeFetch.fetch("company");
 
             criteriaQuery.select(
                     criteriaBuilder.construct(PaymentDto.class,
@@ -122,8 +113,6 @@ public class PaymentDao {
             CriteriaQuery<PaymentDto> criteriaQuery = criteriaBuilder.createQuery(PaymentDto.class);
             Root<Payment> root = criteriaQuery.from(Payment.class);
 
-            var taxFetch = root.fetch("tax");
-            var employeeFetch = root.fetch("employee");
 
             criteriaQuery.select(
                     criteriaBuilder.construct(PaymentDto.class,
@@ -145,11 +134,6 @@ public class PaymentDao {
             CriteriaQuery<PaymentTaxDto> criteriaQuery = criteriaBuilder.createQuery(PaymentTaxDto.class);
             Root<Payment> root = criteriaQuery.from(Payment.class);
 
-            var taxFetch = root.fetch("tax");
-            var aparmtentFetch = taxFetch.fetch("apartment");
-            aparmtentFetch.fetch("building");
-            var employeeFetch = root.fetch("employee");
-            employeeFetch.fetch("company");
 
             criteriaQuery.select(
                     criteriaBuilder.construct(PaymentTaxDto.class,
