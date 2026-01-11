@@ -38,6 +38,7 @@ public class ResidentDto {
     @NotNull(message = "Birth date cannot be null!")
     @PastOrPresent(message = "Birth date cannot be in the future!")
     private LocalDate birthDate;
+
     private boolean useElevator;
     private long apartmentId;
 }
