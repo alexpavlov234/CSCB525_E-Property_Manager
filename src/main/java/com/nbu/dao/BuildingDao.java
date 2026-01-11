@@ -16,8 +16,9 @@ import java.util.List;
 
 public class BuildingDao {
     public static void createBuilding(BuildingDto buildingDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Building building = new Building();
             building.setAddress(buildingDto.getAddress());
             building.setNumberOfFloors(buildingDto.getNumberOfFloors());
@@ -34,6 +35,11 @@ public class BuildingDao {
             transaction.commit();
 
             buildingDto.setId(building.getId());
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -75,8 +81,9 @@ public class BuildingDao {
     }
 
     public static void updateBuilding(long id, BuildingDto buildingDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
 
             Building buildingEntity = session.find(Building.class, id);
             buildingEntity.setAddress(buildingDto.getAddress());
@@ -87,15 +94,26 @@ public class BuildingDao {
 
             session.persist(buildingEntity);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
     public static void deleteBuilding(long id) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Building building = session.find(Building.class, id);
             session.remove(building);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 

@@ -16,8 +16,9 @@ import java.util.List;
 
 public class ResidentDao {
     public static void createResident(ResidentDto residentDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Apartment apartmentEntity = session.find(Apartment.class, residentDto.getApartmentId());
 
             Resident residentEntity = new Resident();
@@ -32,6 +33,11 @@ public class ResidentDao {
             transaction.commit();
 
             residentDto.setId(residentEntity.getId());
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -96,8 +102,9 @@ public class ResidentDao {
     }
 
     public static void updateResident(long id, ResidentDto residentDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Resident residentEntity = session.find(Resident.class, id);
             Apartment apartmentEntity = session.find(Apartment.class, residentDto.getApartmentId());
 
@@ -110,15 +117,26 @@ public class ResidentDao {
             residentEntity.setApartment(apartmentEntity);
             session.persist(residentEntity);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
     public static void deleteResident(long id) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Resident resident = session.find(Resident.class, id);
             session.remove(resident);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 

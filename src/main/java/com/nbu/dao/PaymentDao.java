@@ -20,8 +20,9 @@ import java.util.List;
 
 public class PaymentDao {
     public static void createPayment(PaymentDto paymentDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
 
             Tax taxEntity = session.find(Tax.class, paymentDto.getTaxId());
 
@@ -33,7 +34,6 @@ public class PaymentDao {
             paymentEntity.setPaymentDate(paymentDto.getPaymentDate());
             paymentEntity.setEmployee(employee);
             session.persist(paymentEntity);
-            transaction.commit();
 
             PaymentTaxDto paymentTaxDto = new PaymentTaxDto(
                     paymentEntity.getId(),
@@ -51,6 +51,13 @@ public class PaymentDao {
             } catch (IOException e) {
                 throw new RuntimeException("Грешка при запис на JSON файл за плащането", e);
             }
+
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -162,8 +169,9 @@ public class PaymentDao {
     }
 
     public static void updatePayment(long id, PaymentDto paymentDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
 
             Tax taxEntity = session.find(Tax.class, paymentDto.getTaxId());
 
@@ -176,15 +184,26 @@ public class PaymentDao {
             paymentEntity.setEmployee(employee);
             session.persist(paymentEntity);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
     public static void deletePayment(long id) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Payment payment = session.find(Payment.class, id);
             session.remove(payment);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 

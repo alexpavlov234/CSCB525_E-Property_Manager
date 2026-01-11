@@ -13,12 +13,20 @@ import org.hibernate.query.Query;
 import java.util.List;
 
 public class TaxTypeDao {
+
     public static void createTaxType(TaxTypeDto taxTypeDtoDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             TaxType taxType = new TaxType();
             taxType.setName(taxTypeDtoDto.getName());
+            session.persist(taxType);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -51,21 +59,33 @@ public class TaxTypeDao {
     }
 
     public static void updateTaxType(TaxTypeDto taxTypeDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             TaxType taxType = session.find(TaxType.class, taxTypeDto.getId());
             taxType.setName(taxTypeDto.getName());
             session.persist(taxType);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
     public static void deleteTaxType(TaxTypeDto taxTypeDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             TaxType taxType = session.find(TaxType.class, taxTypeDto.getId());
             session.remove(taxType);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 

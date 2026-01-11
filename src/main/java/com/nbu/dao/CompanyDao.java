@@ -16,8 +16,9 @@ import java.util.List;
 public class CompanyDao {
 
     public static void createCompany(CompanyDto companyDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Company companyEntity = new Company();
 
             companyEntity.setName(companyDto.getName());
@@ -30,6 +31,11 @@ public class CompanyDao {
             transaction.commit();
 
             companyDto.setId(companyEntity.getId());
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -64,8 +70,9 @@ public class CompanyDao {
     }
 
     public static void updateCompany(long id, CompanyDto companyDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
 
             Company companyEntity = session.find(Company.class, id);
             companyEntity.setName(companyDto.getName());
@@ -77,14 +84,26 @@ public class CompanyDao {
             session.persist(companyEntity);
             transaction.commit();
         }
+        catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
+        }
     }
 
     public static void deleteCompany(long id) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Company company = session.find(Company.class, id);
             session.remove(company);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 

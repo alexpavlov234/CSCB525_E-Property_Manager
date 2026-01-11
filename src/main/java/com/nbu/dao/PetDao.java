@@ -16,8 +16,9 @@ import java.util.List;
 public class PetDao {
 
     public static void createPet(PetDto petDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Apartment apartmentEntity = session.find(Apartment.class, petDto.getApartmentId());
 
             Pet petEntity = new Pet();
@@ -28,6 +29,11 @@ public class PetDao {
             transaction.commit();
 
             petDto.setId(petEntity.getId());
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -82,8 +88,9 @@ public class PetDao {
     }
 
     public static void updatePet(long id, PetDto petDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Pet petEntity = session.find(Pet.class, id);
             Apartment apartmentEntity = session.find(Apartment.class, petDto.getApartmentId());
 
@@ -92,15 +99,26 @@ public class PetDao {
 
             session.persist(petEntity);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
     public static void deletePet(long id) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Pet pet = session.find(Pet.class, id);
             session.remove(pet);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 

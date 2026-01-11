@@ -20,8 +20,9 @@ import java.util.List;
 
 public class EmployeeDao {
     public static void createEmployee(EmployeeDto employeeDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Company companyEntity = session.find(Company.class, employeeDto.getCompanyId());
 
             Employee employeeEntity = new Employee();
@@ -35,6 +36,11 @@ public class EmployeeDao {
             transaction.commit();
 
             employeeDto.setId(employeeEntity.getId());
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -127,8 +133,9 @@ public class EmployeeDao {
     }
 
     public static void updateEmployee(long id, EmployeeDto employeeDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Employee employeeEntity = session.find(Employee.class, id);
             Company companyEntity = session.find(Company.class, employeeDto.getCompanyId());
 
@@ -140,15 +147,26 @@ public class EmployeeDao {
             employeeEntity.setCompany(companyEntity);
             session.persist(employeeEntity);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
     public static void deleteEmployee(long id) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Employee employee = session.find(Employee.class, id);
             session.remove(employee);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -193,14 +211,20 @@ public class EmployeeDao {
     }
 
     public static void assignBuildingToEmployee(long employeeId, long buildingId) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
 
             Employee employee = session.find(Employee.class, employeeId);
             Building building = session.find(Building.class, buildingId);
             building.setManager(employee);
             session.persist(building);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -241,8 +265,9 @@ public class EmployeeDao {
     }
 
     public static void reassignBuildingsFromEmployee(long employeeId) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
 
             Employee employee = session.createQuery(
                             "SELECT e FROM Employee e LEFT JOIN FETCH e.buildings WHERE e.id = :id", Employee.class)
@@ -283,6 +308,11 @@ public class EmployeeDao {
             }
 
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 

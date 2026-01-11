@@ -16,8 +16,9 @@ import java.util.List;
 
 public class ApartmentDao {
     public static void createApartment(ApartmentDto apartmentDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
 
             Apartment apartment = new Apartment();
             apartment.setNumber(apartmentDto.getNumber());
@@ -34,6 +35,11 @@ public class ApartmentDao {
             transaction.commit();
 
             apartmentDto.setId(apartment.getId());
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -76,8 +82,9 @@ public class ApartmentDao {
     }
 
     public static void updateApartment(long id, ApartmentDto apartmentDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Apartment apartmentEntity = session.find(Apartment.class, id);
             Resident residentEntity = session.find(Resident.class, apartmentDto.getOwnerId());
             Building buildingEntity = session.find(Building.class, apartmentDto.getBuildingId());
@@ -90,16 +97,27 @@ public class ApartmentDao {
             session.persist(apartmentEntity);
 
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
 
     }
 
     public static void deleteApartment(long id) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Apartment apartment = session.find(Apartment.class, id);
             session.remove(apartment);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 

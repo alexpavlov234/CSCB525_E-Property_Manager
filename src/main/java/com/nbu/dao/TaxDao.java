@@ -18,8 +18,9 @@ import java.util.List;
 public class TaxDao {
 
     public static void createTax(TaxDto taxDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Apartment apartment = session.find(Apartment.class, taxDto.getApartmentId());
 
             TaxType type = session.find(TaxType.class, taxDto.getTaxTypeId());
@@ -30,6 +31,11 @@ public class TaxDao {
             tax.setApartment(apartment);
             session.persist(tax);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
@@ -64,8 +70,9 @@ public class TaxDao {
     }
 
     public static void updateTax(TaxDto taxDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Tax tax = session.find(Tax.class, taxDto.getId());
             TaxType taxType = session.find(TaxType.class, taxDto.getTaxTypeId());
             Apartment apartment = session.find(Apartment.class, taxDto.getApartmentId());
@@ -74,15 +81,26 @@ public class TaxDao {
             tax.setApartment(apartment);
             session.persist(tax);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
     public static void deleteTax(TaxDto taxDto) {
+        Transaction transaction = null;
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            Transaction transaction = session.beginTransaction();
+            transaction = session.beginTransaction();
             Tax tax = session.find(Tax.class, taxDto.getId());
             session.remove(tax);
             transaction.commit();
+        } catch (Exception e) {
+            if (transaction != null)
+                transaction.rollback();
+
+            throw e;
         }
     }
 
