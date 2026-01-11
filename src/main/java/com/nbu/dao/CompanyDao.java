@@ -127,7 +127,7 @@ public class CompanyDao {
     public static List<CompanyPaymentDto> getCompanyPayments(int year, int month) {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             Query<CompanyPaymentDto> query = session.createQuery(
-                    "SELECT new com.nbu.dto.CompanyPaymentDto(c.id, c.name, SUM(p.amount), YEAR(p.paymentDate), MONTH(p.paymentDate)) " +
+                    "SELECT new com.nbu.dto.view.CompanyPaymentDto(c.id, c.name, SUM(p.amount), YEAR(p.paymentDate), MONTH(p.paymentDate)) " +
                             " FROM Payment p JOIN FETCH p.employee e JOIN FETCH e.company c" +
                             " WHERE YEAR(p.paymentDate) = :year AND MONTH(p.paymentDate) = :month" +
                             " GROUP BY c.id, c.name, YEAR(p.paymentDate), MONTH(p.paymentDate)",

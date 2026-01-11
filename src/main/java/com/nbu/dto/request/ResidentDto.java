@@ -2,6 +2,7 @@ package com.nbu.dto.request;
 
 import com.nbu.validator.ValidUCN;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
 import lombok.*;
@@ -33,6 +34,7 @@ public class ResidentDto {
     @ValidUCN(message = "UCN is not valid!")
     private String ucn;
 
+    @NotNull(message = "Birth date cannot be null!")
     @PastOrPresent(message = "Birth date cannot be in the future!")
     private LocalDate birthDate;
     private boolean useElevator;

@@ -3,6 +3,7 @@ package com.nbu.entity;
 import com.nbu.validator.ValidUCN;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Pattern;
 import lombok.*;
@@ -35,6 +36,7 @@ public class Person extends BaseEntity {
     @ValidUCN(message = "UCN is not valid!")
     private String ucn;
 
+    @NotNull(message = "Birth date cannot be null!")
     @PastOrPresent(message = "Birth date cannot be in the future!")
     private LocalDate birthDate;
 

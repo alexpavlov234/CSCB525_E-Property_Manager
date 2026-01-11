@@ -101,7 +101,7 @@ public class BuildingDao {
 
     public static List<BuildingApartmentResidentDto> getBuildingResidents(long buildingId) {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            return session.createQuery("SELECT new com.nbu.dto.BuildingResidentDto(b.id, b.address, a.id, a.number, a.floor, r.id, r.firstName, r.middleName, r.lastName, r.birthDate, YEAR(CURRENT_DATE) - YEAR(r.birthDate), r.useElevator) FROM Building b JOIN b.apartments a JOIN a.residents r WHERE b.id = :buildingId", BuildingApartmentResidentDto.class).setParameter("buildingId", buildingId).getResultList();
+            return session.createQuery("SELECT new com.nbu.dto.view.BuildingApartmentResidentDto(b.id, b.address, a.id, a.number, a.floor, r.id, r.firstName, r.middleName, r.lastName, r.birthDate, YEAR(CURRENT_DATE) - YEAR(r.birthDate), r.useElevator) FROM Building b JOIN b.apartments a JOIN a.residents r WHERE b.id = :buildingId", BuildingApartmentResidentDto.class).setParameter("buildingId", buildingId).getResultList();
         }
     }
 

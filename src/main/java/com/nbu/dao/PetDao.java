@@ -34,7 +34,7 @@ public class PetDao {
     public static PetDto getPet(long id) {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             return session.createQuery(
-                            "SELECT new com.nbu.dto.PetDto(p.id, p.name, a.id) " +
+                            "SELECT new com.nbu.dto.request.PetDto(p.id, p.name, a.id) " +
                                     "FROM Pet p JOIN p.apartment a WHERE p.id = :id", PetDto.class)
                     .setParameter("id", id)
                     .getSingleResult();

@@ -35,7 +35,7 @@ public class TaxDao {
 
     public static TaxDto getTax(long id) {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            return session.createQuery("SELECT new com.nbu.dto.TaxDto(t.id, t.amount, t.type.id, t.apartment.id) FROM Tax t WHERE t.id = :id", TaxDto.class)
+            return session.createQuery("SELECT new com.nbu.dto.request.TaxDto(t.id, t.amount, t.type.id, t.apartment.id) FROM Tax t WHERE t.id = :id", TaxDto.class)
                     .setParameter("id", id)
                     .getSingleResult();
         }

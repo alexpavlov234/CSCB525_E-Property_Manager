@@ -61,8 +61,6 @@ public class ApartmentDao {
             CriteriaQuery<ApartmentDto> criteriaQuery = criteriaBuilder.createQuery(ApartmentDto.class);
 
             Root<Apartment> root = criteriaQuery.from(Apartment.class);
-            root.fetch("owner");
-            root.fetch("building");
             criteriaQuery.select(criteriaBuilder.construct(
                     ApartmentDto.class,
                     root.get("id"),
@@ -77,14 +75,13 @@ public class ApartmentDao {
         }
     }
 
-    public static void updateApartment(ApartmentDto apartmentDto) {
+    public static void updateApartment(long id, ApartmentDto apartmentDto) {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             Transaction transaction = session.beginTransaction();
-            Apartment apartmentEntity = session.find(Apartment.class, apartmentDto.getId());
+            Apartment apartmentEntity = session.find(Apartment.class, id);
             Resident residentEntity = session.find(Resident.class, apartmentDto.getOwnerId());
             Building buildingEntity = session.find(Building.class, apartmentDto.getBuildingId());
 
-            apartmentEntity.setId(apartmentDto.getId());
             apartmentEntity.setNumber(apartmentDto.getNumber());
             apartmentEntity.setFloor(apartmentDto.getFloor());
             apartmentEntity.setArea(apartmentDto.getArea());
@@ -108,7 +105,7 @@ public class ApartmentDao {
 
     public static List<ApartmentResidentDto> getApartmentResidents(long apartmentId) {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
-            return session.createQuery("SELECT new com.nbu.dto.ApartmentResidentDto(a.id, a.number, a.floor, r.id, r.firstName, r.middleName, r.lastName, r.ucn, r.useElevator) FROM Apartment a "
+            return session.createQuery("SELECT new com.nbu.dto.view.ApartmentResidentDto(a.id, a.number, a.floor, r.id, r.firstName, r.middleName, r.lastName, r.ucn, r.useElevator) FROM Apartment a "
                             + "JOIN FETCH a.residents r "
                             + "JOIN FETCH a.owner o "
                             + "WHERE a.id = :apartmentId", ApartmentResidentDto.class)

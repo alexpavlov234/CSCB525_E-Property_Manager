@@ -37,7 +37,7 @@ public class ApartmentService {
             throw new IllegalArgumentException("Apartment with number " + apartmentDto.getNumber() + " already exists in building with id " + apartmentDto.getBuildingId() + ".");
         }
 
-        ApartmentDao.updateApartment(apartmentDto);
+        ApartmentDao.updateApartment(id, apartmentDto);
     }
 
     public void deleteApartment(long id) {

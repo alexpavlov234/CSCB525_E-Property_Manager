@@ -38,7 +38,7 @@ public class ResidentDao {
     public static ResidentDto getResident(long id) {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             return session.createQuery(
-                            "SELECT new com.nbu.dto.ResidentDto(r.id, r.firstName, r.middleName, r.lastName, r.ucn, r.birthDate, r.useElevator, a.id) " +
+                            "SELECT new com.nbu.dto.request.ResidentDto(r.id, r.firstName, r.middleName, r.lastName, r.ucn, r.birthDate, r.useElevator, a.id) " +
                                     "FROM Resident r JOIN FETCH r.apartment a WHERE r.id = :id", ResidentDto.class)
                     .setParameter("id", id)
                     .getSingleResult();

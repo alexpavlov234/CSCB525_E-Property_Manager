@@ -176,7 +176,7 @@ public class EmployeeDao {
     public static List<EmployeeBuildingDto> getEmployeeBuildings(long employeeId) {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             Query<EmployeeBuildingDto> query = session.createQuery(
-                    "SELECT new com.nbu.dto.EmployeeBuildingDto(e.id, e.firstName, e.middleName, e.lastName, e.ucn, b.id, b.address, b.numberOfFloors) " +
+                    "SELECT new com.nbu.dto.view.EmployeeBuildingDto(e.id, e.firstName, e.middleName, e.lastName, e.ucn, b.id, b.address, b.numberOfFloors) " +
                             "FROM Employee e JOIN e.buildings b WHERE e.id = :employeeId", EmployeeBuildingDto.class);
             query.setParameter("employeeId", employeeId);
             return query.getResultList();
@@ -186,7 +186,7 @@ public class EmployeeDao {
     public static List<EmployeeBuildingDto> getEmployeeBuildings() {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             Query<EmployeeBuildingDto> query = session.createQuery(
-                    "SELECT new com.nbu.dto.EmployeeBuildingDto(e.id, e.firstName, e.middleName, e.lastName, e.ucn, b.id, b.address, b.numberOfFloors) " +
+                    "SELECT new com.nbu.dto.view.EmployeeBuildingDto(e.id, e.firstName, e.middleName, e.lastName, e.ucn, b.id, b.address, b.numberOfFloors) " +
                             "FROM Employee e JOIN e.buildings b", EmployeeBuildingDto.class);
             return query.getResultList();
         }
