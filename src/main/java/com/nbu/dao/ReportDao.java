@@ -14,7 +14,7 @@ public class ReportDao {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             String orderDir = ascending ? "ASC" : "DESC";
             Query<CompanyPaymentDto> query = session.createQuery(
-                            "SELECT new com.nbu.dto.request.CompanyPaymentDto(c.id, c.name, COALESCE(SUM(p.amount), 0), :year, :month) " +
+                            "SELECT new com.nbu.dto.view.CompanyPaymentDto(c.id, c.name, COALESCE(SUM(p.amount), 0), :year, :month) " +
                                     "FROM Company c " +
                                     "LEFT JOIN c.employees e " +
                                     "LEFT JOIN e.payments p ON YEAR(p.paymentDate) = :year AND MONTH(p.paymentDate) = :month " +
@@ -31,7 +31,7 @@ public class ReportDao {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             String orderDir = ascending ? "ASC" : "DESC";
             Query<EmployeeBuildingsSummaryDto> query = session.createQuery(
-                            "SELECT new com.nbu.dto.request.EmployeeBuildingsSummaryDto(e.id, e.firstName, e.middleName, e.lastName, e.ucn, SIZE(e.buildings)) " +
+                            "SELECT new com.nbu.dto.view.EmployeeBuildingsSummaryDto(e.id, e.firstName, e.middleName, e.lastName, e.ucn, SIZE(e.buildings)) " +
                                     "FROM Employee e " +
                                     "WHERE e.company.id = :companyId " +
                                     "ORDER BY e.firstName " + orderDir + ", e.middleName " + orderDir + ", e.lastName " + orderDir,
@@ -45,7 +45,7 @@ public class ReportDao {
         try (Session session = SessionFactoryUtil.getSessionFactory().openSession()) {
             String orderDir = ascending ? "ASC" : "DESC";
             Query<EmployeeBuildingsSummaryDto> query = session.createQuery(
-                            "SELECT new com.nbu.dto.request.EmployeeBuildingsSummaryDto(e.id, e.firstName, e.middleName, e.lastName, e.ucn, SIZE(e.buildings)) " +
+                            "SELECT new com.nbu.dto.view.EmployeeBuildingsSummaryDto(e.id, e.firstName, e.middleName, e.lastName, e.ucn, SIZE(e.buildings)) " +
                                     "FROM Employee e " +
                                     "WHERE e.company.id = :companyId " +
                                     "ORDER BY SIZE(e.buildings) " + orderDir,
