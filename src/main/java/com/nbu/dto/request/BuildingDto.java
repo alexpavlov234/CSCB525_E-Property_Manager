@@ -30,4 +30,13 @@ public class BuildingDto {
     private double commonAreas;
 
     private long companyId;
+
+    public BuildingDto(long id, String address, int numberOfFloors, int numberOfApartments, double builtUpArea, double commonAreas) {
+        this.id = id;
+        this.address = address;
+        this.numberOfFloors = numberOfFloors;
+        this.numberOfApartments = numberOfApartments;
+        this.builtUpArea = builtUpArea;
+        this.commonAreas = commonAreas;
+    }
 }
