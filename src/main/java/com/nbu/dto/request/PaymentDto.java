@@ -14,7 +14,8 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @ToString
-public class PaymentDto implements Serializable {
+@Builder
+public class PaymentDto {
     private  long id;
     private  long taxId;
 

@@ -8,6 +8,7 @@ import lombok.*;
 @Getter
 @Setter
 @ToString
+@Builder
 public class TaxTypeDto {
     private long id;
     @NotBlank(message = "The type must not be blank!")

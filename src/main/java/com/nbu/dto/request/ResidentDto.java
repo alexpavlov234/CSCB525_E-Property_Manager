@@ -14,6 +14,7 @@ import java.time.LocalDate;
 @Getter
 @Setter
 @ToString
+@Builder
 public class ResidentDto {
     private long id;
 

@@ -10,6 +10,7 @@ import org.hibernate.validator.constraints.Length;
 @Getter
 @Setter
 @ToString
+@Builder
 public class CompanyDto {
     private long id;
 
