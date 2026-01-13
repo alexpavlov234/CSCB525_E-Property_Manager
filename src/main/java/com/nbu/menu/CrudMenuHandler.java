@@ -4,6 +4,7 @@ import java.lang.reflect.Field;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -40,14 +41,7 @@ public class CrudMenuHandler<T> {
         int selectedOption = -1;
         while (selectedOption != 0) {
             printCRUDMenu();
-            try {
-                selectedOption = scanner.nextInt();
-                scanner.nextLine();
-            } catch (InputMismatchException e) {
-                System.out.println("Invalid input. Please enter a number.");
-                scanner.nextLine();
-                continue;
-            }
+            selectedOption = readIntInput();
 
             switch (selectedOption) {
                 case 1: handleCreate(); break;
@@ -57,6 +51,17 @@ public class CrudMenuHandler<T> {
                 case 5: handleDelete(); break;
                 case 0: System.out.println("Returning to main menu."); break;
                 default: System.out.println("Invalid option. Please try again.");
+            }
+        }
+    }
+
+    private int readIntInput() {
+        while (true) {
+            try {
+                String input = scanner.nextLine();
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number.");
             }
         }
     }
@@ -96,14 +101,10 @@ public class CrudMenuHandler<T> {
     private void handleRead() {
         try {
             System.out.println("Enter " + entityName.toLowerCase() + " id:");
-            long id = scanner.nextLong();
-            scanner.nextLine();
+            long id = readLongInput();
             T entity = readService.apply(id);
             if (entity != null) System.out.println(entity);
             else System.out.println(entityName + " with id " + id + " not found.");
-        } catch (InputMismatchException e) {
-            System.out.println("Invalid input. Please enter a valid number.");
-            scanner.nextLine();
         } catch (Exception e) {
             System.out.println("Error reading " + entityName.toLowerCase() + ": " + e.getMessage());
         }
@@ -122,8 +123,7 @@ public class CrudMenuHandler<T> {
     private void handleUpdate() {
         try {
             System.out.println("Enter " + entityName.toLowerCase() + " id to update:");
-            long id = scanner.nextLong();
-            scanner.nextLine();
+            long id = readLongInput();
 
             T existing = readService.apply(id);
             if (existing == null) {
@@ -142,8 +142,7 @@ public class CrudMenuHandler<T> {
     private void handleDelete() {
         try {
             System.out.println("Enter " + entityName.toLowerCase() + " id to delete:");
-            long id = scanner.nextLong();
-            scanner.nextLine();
+            long id = readLongInput();
             System.out.println("Are you sure you want to delete " + entityName.toLowerCase() + " with id " + id + "? (y/n)");
             if (scanner.nextLine().equalsIgnoreCase("y")) {
                 deleteService.accept(id);
@@ -153,6 +152,17 @@ public class CrudMenuHandler<T> {
             }
         } catch (Exception e) {
             System.out.println("Error deleting " + entityName.toLowerCase() + ": " + e.getMessage());
+        }
+    }
+
+    private long readLongInput() {
+        while (true) {
+            try {
+                String input = scanner.nextLine();
+                return Long.parseLong(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid number.");
+            }
         }
     }
 
@@ -224,39 +234,54 @@ public class CrudMenuHandler<T> {
     }
 
     private long readLong(String fieldName, long currentValue, boolean isUpdate) {
-        if (isUpdate) {
-            System.out.println("Enter " + fieldName + " (current: " + currentValue + "):");
+        while (true) {
+            if (isUpdate) {
+                System.out.println("Enter " + fieldName + " (current: " + currentValue + "):");
+            } else {
+                System.out.println("Enter " + fieldName + ":");
+            }
             String input = scanner.nextLine();
-            return input.isEmpty() ? currentValue : Long.parseLong(input);
+            if (isUpdate && input.isEmpty()) return currentValue;
+            try {
+                return Long.parseLong(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Please try again.");
+            }
         }
-        System.out.println("Enter " + fieldName + ":");
-        long value = scanner.nextLong();
-        scanner.nextLine();
-        return value;
     }
 
     private int readInt(String fieldName, int currentValue, boolean isUpdate) {
-        if (isUpdate) {
-            System.out.println("Enter " + fieldName + " (current: " + currentValue + "):");
+        while (true) {
+            if (isUpdate) {
+                System.out.println("Enter " + fieldName + " (current: " + currentValue + "):");
+            } else {
+                System.out.println("Enter " + fieldName + ":");
+            }
             String input = scanner.nextLine();
-            return input.isEmpty() ? currentValue : Integer.parseInt(input);
+            if (isUpdate && input.isEmpty()) return currentValue;
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Please try again.");
+            }
         }
-        System.out.println("Enter " + fieldName + ":");
-        int value = scanner.nextInt();
-        scanner.nextLine();
-        return value;
     }
 
     private double readDouble(String fieldName, double currentValue, boolean isUpdate) {
-        if (isUpdate) {
-            System.out.println("Enter " + fieldName + " (current: " + currentValue + "):");
+        while (true) {
+            if (isUpdate) {
+                System.out.println("Enter " + fieldName + " (current: " + currentValue + "):");
+            } else {
+                System.out.println("Enter " + fieldName + ":");
+            }
             String input = scanner.nextLine();
-            return input.isEmpty() ? currentValue : Double.parseDouble(input);
+            if (isUpdate && input.isEmpty()) return currentValue;
+            try {
+                return Double.parseDouble(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Please try again.");
+            }
         }
-        System.out.println("Enter " + fieldName + ":");
-        double value = scanner.nextDouble();
-        scanner.nextLine();
-        return value;
     }
 
     private boolean readBoolean(String fieldName, boolean currentValue, boolean isUpdate) {
@@ -268,21 +293,42 @@ public class CrudMenuHandler<T> {
     }
 
     private LocalDate readLocalDate(String fieldName, LocalDate currentValue, boolean isUpdate) {
-        System.out.println(isUpdate ? "Enter " + fieldName + " (current: " + currentValue + ") (YYYY-MM-DD):" : "Enter " + fieldName + " (YYYY-MM-DD):");
-        String input = scanner.nextLine();
-        return (isUpdate && input.isEmpty()) ? currentValue : LocalDate.parse(input);
+        while (true) {
+            System.out.println(isUpdate ? "Enter " + fieldName + " (current: " + currentValue + ") (YYYY-MM-DD):" : "Enter " + fieldName + " (YYYY-MM-DD):");
+            String input = scanner.nextLine();
+            if (isUpdate && input.isEmpty()) return currentValue;
+            try {
+                return LocalDate.parse(input);
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date format. Please use YYYY-MM-DD.");
+            }
+        }
     }
 
     private LocalDateTime readLocalDateTime(String fieldName, LocalDateTime currentValue, boolean isUpdate) {
-        System.out.println(isUpdate ? "Enter " + fieldName + " (current: " + currentValue + ") (YYYY-MM-DDTHH:MM:SS):" : "Enter " + fieldName + " (YYYY-MM-DDTHH:MM:SS):");
-        String input = scanner.nextLine();
-        return (isUpdate && input.isEmpty()) ? currentValue : LocalDateTime.parse(input);
+        while (true) {
+            System.out.println(isUpdate ? "Enter " + fieldName + " (current: " + currentValue + ") (YYYY-MM-DDTHH:MM:SS):" : "Enter " + fieldName + " (YYYY-MM-DDTHH:MM:SS):");
+            String input = scanner.nextLine();
+            if (isUpdate && input.isEmpty()) return currentValue;
+            try {
+                return LocalDateTime.parse(input);
+            } catch (DateTimeParseException e) {
+                System.out.println("Invalid date format. Please use YYYY-MM-DDTHH:MM:SS.");
+            }
+        }
     }
 
     private BigDecimal readBigDecimal(String fieldName, BigDecimal currentValue, boolean isUpdate) {
-        System.out.println(isUpdate ? "Enter " + fieldName + " (current: " + currentValue + "):" : "Enter " + fieldName + ":");
-        String input = scanner.nextLine();
-        return (isUpdate && input.isEmpty()) ? currentValue : new BigDecimal(input);
+        while (true) {
+            System.out.println(isUpdate ? "Enter " + fieldName + " (current: " + currentValue + "):" : "Enter " + fieldName + ":");
+            String input = scanner.nextLine();
+            if (isUpdate && input.isEmpty()) return currentValue;
+            try {
+                return new BigDecimal(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid number. Please try again.");
+            }
+        }
     }
 
     private String camelCaseToReadable(String camelCase) {

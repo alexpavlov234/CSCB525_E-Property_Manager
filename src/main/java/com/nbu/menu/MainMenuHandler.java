@@ -2,9 +2,6 @@ package com.nbu.menu;
 
 import java.util.Scanner;
 
-/**
- * Handles the main application menu.
- */
 public class MainMenuHandler {
 
     private final Scanner sc;

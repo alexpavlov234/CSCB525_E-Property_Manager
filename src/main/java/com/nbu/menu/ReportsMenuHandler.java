@@ -36,15 +36,7 @@ public class ReportsMenuHandler {
 
         while (selectedOption != 0) {
             printReportsMenu();
-            System.out.print("Select option: ");
-            try {
-                selectedOption = sc.nextInt();
-                sc.nextLine();
-            } catch (java.util.InputMismatchException e) {
-                System.out.println("Invalid input. Please enter a number.");
-                sc.nextLine();
-                continue;
-            }
+            selectedOption = readInt("Select option: ");
 
             switch (selectedOption) {
                 case 1:
@@ -87,13 +79,9 @@ public class ReportsMenuHandler {
     }
 
     private void handleCompaniesByRevenue() {
-        System.out.print("Enter year: ");
-        int year = sc.nextInt();
-        System.out.print("Enter month (1-12): ");
-        int month = sc.nextInt();
-        sc.nextLine();
-        System.out.print("Sort ascending? (y/n): ");
-        boolean ascending = sc.nextLine().trim().equalsIgnoreCase("y");
+        int year = readInt("Enter year: ");
+        int month = readInt("Enter month (1-12): ");
+        boolean ascending = readBoolean("Sort ascending? (y/n): ");
 
         List<CompanyPaymentDto> results = reportService.getCompaniesByRevenue(year, month, ascending);
         System.out.println("\n=== Companies by Revenue (" + month + "/" + year + ") ===");
@@ -107,11 +95,8 @@ public class ReportsMenuHandler {
     }
 
     private void handleEmployeesByName() {
-        System.out.print("Enter company ID: ");
-        long companyId = sc.nextLong();
-        sc.nextLine();
-        System.out.print("Sort ascending? (y/n): ");
-        boolean ascending = sc.nextLine().trim().equalsIgnoreCase("y");
+        long companyId = readLong("Enter company ID: ");
+        boolean ascending = readBoolean("Sort ascending? (y/n): ");
 
         List<EmployeeBuildingsSummaryDto> results = reportService.getEmployeesByName(companyId, ascending);
         System.out.println("\n=== Employees sorted by name ===");
@@ -126,11 +111,8 @@ public class ReportsMenuHandler {
     }
 
     private void handleEmployeesByBuildingCount() {
-        System.out.print("Enter company ID: ");
-        long companyId = sc.nextLong();
-        sc.nextLine();
-        System.out.print("Sort ascending? (y/n): ");
-        boolean ascending = sc.nextLine().trim().equalsIgnoreCase("y");
+        long companyId = readLong("Enter company ID: ");
+        boolean ascending = readBoolean("Sort ascending? (y/n): ");
 
         List<EmployeeBuildingsSummaryDto> results = reportService.getEmployeesByBuildingCount(companyId, ascending);
         System.out.println("\n=== Employees sorted by building count ===");
@@ -145,11 +127,8 @@ public class ReportsMenuHandler {
     }
 
     private void handleResidentsByName() {
-        System.out.print("Enter building ID: ");
-        long buildingId = sc.nextLong();
-        sc.nextLine();
-        System.out.print("Sort ascending? (y/n): ");
-        boolean ascending = sc.nextLine().trim().equalsIgnoreCase("y");
+        long buildingId = readLong("Enter building ID: ");
+        boolean ascending = readBoolean("Sort ascending? (y/n): ");
 
         List<BuildingApartmentResidentDto> results = reportService.getResidentsByName(buildingId, ascending);
         System.out.println("\n=== Residents sorted by name ===");
@@ -164,11 +143,8 @@ public class ReportsMenuHandler {
     }
 
     private void handleResidentsByAge() {
-        System.out.print("Enter building ID: ");
-        long buildingId = sc.nextLong();
-        sc.nextLine();
-        System.out.print("Sort ascending? (y/n): ");
-        boolean ascending = sc.nextLine().trim().equalsIgnoreCase("y");
+        long buildingId = readLong("Enter building ID: ");
+        boolean ascending = readBoolean("Sort ascending? (y/n): ");
 
         List<BuildingApartmentResidentDto> results = reportService.getResidentsByAge(buildingId, ascending);
         System.out.println("\n=== Residents sorted by age ===");
@@ -183,11 +159,8 @@ public class ReportsMenuHandler {
     }
 
     private void handleBuildingsPerEmployee() {
-        System.out.print("Enter company ID: ");
-        long companyId = sc.nextLong();
-        sc.nextLine();
-        System.out.print("Show detailed list? (y/n): ");
-        boolean detailed = sc.nextLine().trim().equalsIgnoreCase("y");
+        long companyId = readLong("Enter company ID: ");
+        boolean detailed = readBoolean("Show detailed list? (y/n): ");
 
         if (detailed) {
             List<EmployeeBuildingDetailDto> results = reportService.getEmployeeBuildingsDetail(companyId);
@@ -216,11 +189,8 @@ public class ReportsMenuHandler {
     }
 
     private void handleApartmentsInBuilding() {
-        System.out.print("Enter building ID: ");
-        long buildingId = sc.nextLong();
-        sc.nextLine();
-        System.out.print("Show detailed list? (y/n): ");
-        boolean detailed = sc.nextLine().trim().equalsIgnoreCase("y");
+        long buildingId = readLong("Enter building ID: ");
+        boolean detailed = readBoolean("Show detailed list? (y/n): ");
 
         if (detailed) {
             List<BuildingApartmentDto> results = reportService.getBuildingApartmentsDetail(buildingId);
@@ -241,11 +211,8 @@ public class ReportsMenuHandler {
     }
 
     private void handleResidentsInBuilding() {
-        System.out.print("Enter building ID: ");
-        long buildingId = sc.nextLong();
-        sc.nextLine();
-        System.out.print("Show detailed list? (y/n): ");
-        boolean detailed = sc.nextLine().trim().equalsIgnoreCase("y");
+        long buildingId = readLong("Enter building ID: ");
+        boolean detailed = readBoolean("Show detailed list? (y/n): ");
 
         if (detailed) {
             List<BuildingApartmentResidentDto> results = reportService.getBuildingResidentsDetail(buildingId);
@@ -271,9 +238,7 @@ public class ReportsMenuHandler {
         System.out.println("1. Company");
         System.out.println("2. Building");
         System.out.println("3. Employee");
-        System.out.print("Select option: ");
-        int option = sc.nextInt();
-        sc.nextLine();
+        int option = readInt("Select option: ");
 
         switch (option) {
             case 1:
@@ -307,9 +272,7 @@ public class ReportsMenuHandler {
         System.out.println("1. Company");
         System.out.println("2. Building");
         System.out.println("3. Employee");
-        System.out.print("Select option: ");
-        int option = sc.nextInt();
-        sc.nextLine();
+        int option = readInt("Select option: ");
 
         switch (option) {
             case 1:
@@ -337,5 +300,42 @@ public class ReportsMenuHandler {
                 System.out.println("Invalid option.");
         }
     }
-}
 
+    private int readInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = sc.nextLine();
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid number.");
+            }
+        }
+    }
+
+    private long readLong(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = sc.nextLine();
+            try {
+                return Long.parseLong(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid number.");
+            }
+        }
+    }
+
+    private boolean readBoolean(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String input = sc.nextLine().trim();
+            if (input.equalsIgnoreCase("y") || input.equalsIgnoreCase("yes")) {
+                return true;
+            } else if (input.equalsIgnoreCase("n") || input.equalsIgnoreCase("no")) {
+                return false;
+            } else {
+                System.out.println("Invalid input. Please enter 'y' or 'n'.");
+            }
+        }
+    }
+}
