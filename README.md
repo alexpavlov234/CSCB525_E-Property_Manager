@@ -17,7 +17,7 @@ I made a simple console menu to interact with the system. To run this app as a u
 4. Type numbers to navigate between company management, employee tracking, and tax reports.
 5. Enter `0` when you want to exit.
 
-The main entry point of the program is [Main.java](file:///Users/apavlov/Downloads/Git%20Projects/CSCB525_E-Property_Manager/src/main/java/com/nbu/Main.java).
+The main entry point of the program is [Main.java](./src/main/java/com/nbu/Main.java).
 
 ## Installation for Contributors
 
@@ -37,7 +37,7 @@ cd CSCB525_E-Property_Manager
 
 ### Step 2: Configure Database Settings
 Before compiling, you must edit the database configuration file. Open the Hibernate properties file:
-[hibernate.properties](file:///Users/apavlov/Downloads/Git%20Projects/CSCB525_E-Property_Manager/src/main/resources/hibernate.properties)
+[hibernate.properties](./src/main/resources/hibernate.properties)
 
 Change the username and password to match your local MySQL configuration:
 ```properties
@@ -48,7 +48,7 @@ hibernate.connection.url=jdbc:mysql://localhost:3306/e-propertymanagement?create
 The application automatically creates the database schema on startup. It uses the `hibernate.hbm2ddl.auto=create` setting.
 
 ### Step 3: Seed initial data
-The first time you run the application, it automatically seeds random but realistic Bulgarian data. This is handled by [DataSeeder.java](file:///Users/apavlov/Downloads/Git%20Projects/CSCB525_E-Property_Manager/src/main/java/com/nbu/configuration/DataSeeder.java). It populates companies, employees, and residents with valid Bulgarian UCN (Unified Civil Number) codes using a custom algorithm. You do not need to insert mock data manually.
+The first time you run the application, it automatically seeds random but realistic Bulgarian data. This is handled by [DataSeeder.java](./src/main/java/com/nbu/configuration/DataSeeder.java). It populates companies, employees, and residents with valid Bulgarian UCN (Unified Civil Number) codes using a custom algorithm. You do not need to insert mock data manually.
 
 ### Step 4: Run Unit Tests
 I wrote JUnit 5 unit tests for all database access layers (DAOs). To execute these tests, run:
@@ -66,9 +66,9 @@ mvn compile exec:java -Dexec.mainClass="com.nbu.Main"
 
 My application is well tested, but it is a university project. Because of this, it has some limitations:
 
-- **Hardcoded Credentials:** The default database username and password are saved inside [hibernate.properties](file:///Users/apavlov/Downloads/Git%20Projects/CSCB525_E-Property_Manager/src/main/resources/hibernate.properties). This is not safe for real-world projects.
+- **Hardcoded Credentials:** The default database username and password are saved inside [hibernate.properties](./src/main/resources/hibernate.properties). This is not safe for real-world projects.
 - **Scanner Bugs:** The keyboard input parser uses the standard Java `Scanner`. Sometimes, if you type random text instead of a number in some deep menus, it could crash or loop.
-- **Strict UCN Validator:** The validator for the Bulgarian UCN (EGN) enforces exact rules. The logic is implemented in [ValidUCNValidator.java](file:///Users/apavlov/Downloads/Git%20Projects/CSCB525_E-Property_Manager/src/main/java/com/nbu/validator/ValidUCNValidator.java). It checks the checksum and birth date based on the century. If you add residents manually, you must provide a mathematically correct Bulgarian UCN, or the validation will fail.
+- **Strict UCN Validator:** The validator for the Bulgarian UCN (EGN) enforces exact rules. The logic is implemented in [ValidUCNValidator.java](./src/main/java/com/nbu/validator/ValidUCNValidator.java). It checks the checksum and birth date based on the century. If you add residents manually, you must provide a mathematically correct Bulgarian UCN, or the validation will fail.
 
 ## Future Plans
 
