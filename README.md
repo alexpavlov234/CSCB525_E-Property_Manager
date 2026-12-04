@@ -5,7 +5,7 @@
 This is my university coursework project for the CSCB525 database course at New Bulgarian University. It is a Java console application built with Hibernate (JPA) and MySQL. The system manages property records for management companies. I implemented basic CRUD operations for companies, employees, buildings, apartments, residents, and pets. It also tracks monthly taxes for apartments and logs payments processed by employees. Everything stores directly into a MySQL database. It is developed solely for academic evaluation.
 
 ### Project Demonstration
-![E-Property Manager CLI](path/to/demo_placeholder.png)
+To be added
 
 ## End-User Guide
 
